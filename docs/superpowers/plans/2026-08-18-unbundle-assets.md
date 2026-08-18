@@ -121,8 +121,6 @@ for (const [uuid, entry] of Object.entries(manifest)) {
   fs.writeFileSync(path.join(REPO, rel), buf);
   map[uuid] = rel;
 }
-delete map.__used;
-
 if (nFont !== 17) throw new Error('expected 17 fonts, wrote ' + nFont);
 if (nImg !== 10) throw new Error('expected 10 images, wrote ' + nImg);
 fs.writeFileSync(OUT, JSON.stringify(map, null, 1));
