@@ -6,42 +6,48 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal portfolio site for Mate Radovčić, deployed via GitHub Pages from the `main` branch root of `mradovcic84/mradovcic84.github.io`. Live at https://mradovcic84.github.io/. Pushing to `main` publishes immediately.
 
-There is no build system, package.json, linter, or test suite in the repo. The whole site is one file.
+There is no build system, package.json, linter, or test suite in the repo. `index.html` is hand-editable HTML; assets sit beside it in `assets/`.
 
-## Architecture: index.html is a bundle, not hand-editable HTML
+## Architecture
 
-`index.html` (~900 KB, ~180 lines) is produced by a custom asset bundler. It contains:
+`index.html` is plain, directly editable HTML — one file with an inline `<style>` and one inline `<script>` at the end of `<body>`. Edit it like any HTML file.
 
-- A minimal host page (thumbnail SVG, "Unpacking..." indicator, loader script).
-- `<script type="__bundler/manifest">` — one giant JSON line: `{uuid: {mime, compressed, data(base64)}}` holding all assets (webp app screenshots + woff2 fonts).
-- `<script type="__bundler/template">` — one giant line: the JSON-stringified real HTML page. Image `src` and font `url()` values reference manifest UUIDs.
+Assets are normal files:
 
-At load, the loader decodes each manifest entry to a `Blob` URL, string-replaces every UUID in the template with its blob URL, then swaps the document via `document.documentElement.replaceWith(parsedDoc)` and re-creates each `<script>` so it executes.
+- `assets/fonts/*.woff2` — 8 files: Fraunces (roman + italic) and Geist and Geist Mono, each in `latin` and `latin-ext`.
+- `assets/img/*.webp` — 10 app screenshots.
 
-### Editing workflow
+It used to be a 1.46 MB single file produced by a custom asset bundler, with every asset base64-inlined and the real page JSON-stringified inside a `<script>` tag. That is gone (see `docs/superpowers/specs/2026-08-18-unbundle-assets-design.md`). If you find instructions anywhere about `__bundler/manifest`, `__bundler/template`, or escaping `</` → `<\/`, they are stale — the bundler's source never existed in this repo and the format is no longer used.
 
-1. Extract: find the line matching `<script type="__bundler/template">`; the next line is the content. `JSON.parse` it to get plain HTML. Edit that.
-2. Rebuild: `JSON.stringify` the edited HTML, then **escape `</` → `<\/`** before writing it back, otherwise an embedded `</script>` terminates the host script tag and the page dies with `Unterminated string in JSON`. (`\/` is a valid JSON escape, so `JSON.parse` restores the markup unchanged.) Same rule applies to the manifest line.
-3. **Do not locate the template/manifest lines by searching for the substring `__bundler/template`** — the loader JS also contains that string in a `querySelector` call, and writing there corrupts the loader. Anchor on the full script tag.
+### Fonts are subsetted — this constrains new copy
 
-New/changed images go into the manifest as base64 webp (sharp, quality ~80) under new or reused UUIDs.
+The woff2 files contain only the glyphs this page needs: everything rendered on the page, plus printable ASCII, the full Croatian alphabet, common European accents, and typographic punctuation. Full charset lives in the design spec's history; it was derived from the rendered DOM, not hand-written.
 
-### Runtime gotchas inside the template
+**If you add copy with a character outside that set, it silently falls back to a system font.** Nothing errors, nothing warns — the glyph just looks wrong. Greek, Cyrillic, Vietnamese and box-drawing characters are all absent. If new copy needs them, re-subset from unsubsetted sources (Google Fonts) rather than editing the woff2 files.
 
-- Template scripts run **after** `DOMContentLoaded` has already fired. Never rely on `addEventListener('DOMContentLoaded', ...)` alone; use the readyState guard: `if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init); else init();`
+Note that `→`, `✉` and `✕` already render from a system font — they fall outside every subset's `unicode-range`, and did so before subsetting too.
+
+### Adding or changing a screenshot
+
+Drop the webp into `assets/img/` and point the `<img src>` at it. Keep `loading="lazy"`. Screenshots inside inactive tab panels are never downloaded, which is most of why a real visit costs ~460 KB instead of the whole library.
+
+## Runtime gotchas
+
+- The inline script runs at the end of `<body>`; keep the readyState guard (`if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init); else init();`).
 - Never hide content with plain CSS that depends on JS to un-hide. Gate hiding behind a JS-added class (e.g. `html.reveal-ready [data-reveal]{opacity:0}`) so a script failure leaves everything visible.
 - Project-card hover is pure CSS (`[data-card]:hover` with `!important` border-color). Don't reintroduce JS hover handlers — a past version wiped each card's per-accent border color on mouseleave.
-- The favicon `<link>` must exist in the **template** head (not just the host head) to survive the document swap.
-- The page must appear **in one step**. Two mechanisms keep it that way; don't remove either:
+- The page must appear **in one step**. Three mechanisms keep it that way; don't remove any:
   - `init()` splits `[data-reveal]` elements into above/below the fold **before** adding `.reveal-ready`, and marks the above-fold ones `.in` in the same style recalc. Measuring the fold *after* adding `.reveal-ready` flushes styles, lets the browser compute `opacity:0`, and re-arms the very stagger this avoids — the site then opens as a bare nav bar and assembles the hero over ~1s.
-  - `#boot-splash` in the template body is a pixel match for the host loader splash, so the document swap is invisible. It covers the page until the webfonts resolve (`document.fonts.load()` → `document.fonts.ready`, capped at 1200ms), otherwise the hero paints in fallback faces and reflows. It also dismisses itself from CSS at 1.6s, so no script failure can strand the page behind it.
-- Host splash and page background must both stay `#08090A`. The host page was cream (`#faf9f5`), which flashed light on every load and put cream letterbox bars beside the thumbnail.
+  - `#boot-splash` covers the page until the webfonts resolve (`document.fonts.load()` → `document.fonts.ready`, JS cap 2500 ms), otherwise the hero paints in fallback faces and reflows. It also dismisses itself from CSS at 3 s so no script failure can strand the page behind it. **The CSS delay must stay above the JS cap** — when it was below, the backstop cleared the splash while fonts were still loading, which is the exact flash the splash exists to prevent. Both are main-thread timers, so under heavy font decode they fire later than nominal; treat them as an upper bound, not a schedule.
+  - The eight font files are `<link rel="preload">`ed. Keep `crossorigin` on every one — fonts fetch in CORS mode, and omitting it causes a silent *duplicate* download rather than an error.
+- Page background and the `#boot-splash` background must stay `#08090A`, and `color-scheme: dark` must stay on `html`. Without it the browser paints a white canvas before the CSS lands.
 
 ## Validating changes
 
 Serve the folder over HTTP and load it with Playwright using `channel: 'msedge'` (this machine has Edge, not Chrome). Check at desktop (1440px) and mobile (390px):
 
-- No console errors or page errors (the loader also paints a red on-page error sink if anything throws).
+- No console errors, page errors, or any response >= 400. A stale `assets/` path 404s silently and the page still looks almost right.
+- Serve with correct MIME types for `.woff2` and `.webp`; a plain static server that guesses `application/octet-stream` will make fonts fail in ways that do not reproduce on GitHub Pages.
 - The load sequence shows only: splash → finished page. Screencast it (CDP `Page.startScreencast` with CPU throttling) and check no frame shows partial content, fallback fonts, or a nav bar on an empty body.
 - All images load — scroll through the page first, screenshots are `loading="lazy"`.
 - Interactive features: mobile hamburger menu (`#menu-btn`/`#mnav`, ≤820px), screenshot lightbox (`#lightbox`, opens from any `img.shot-img`), nav scroll-spy (`a.nl` + `aria-current`).
@@ -49,4 +55,5 @@ Serve the folder over HTTP and load it with Playwright using `channel: 'msedge'`
 
 ## Other files
 
-- `og-image.png` — referenced by the OG/Twitter meta tags in the template; keep 1200×630.
+- `og-image.png` — referenced by the OG/Twitter meta tags in `index.html`; keep 1200×630.
+- `docs/superpowers/` — the design spec and implementation plan for the un-bundling.
