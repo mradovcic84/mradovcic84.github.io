@@ -237,10 +237,10 @@
      usable, then cross-fades. It dismisses itself in CSS at 1.6s even if no script
      ever runs, so it can never strand the page behind a blank overlay. */
   #boot-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;
-    justify-content:center;background:var(--bg);animation:boot-out .35s ease-out 1.6s forwards;}
+    justify-content:center;background:var(--bg);animation:boot-out .25s ease-out 3s forwards;}
   #boot-splash svg{width:min(320px,72vw);height:auto;}
   #boot-splash .pulse{animation:boot-pulse 1.5s ease-in-out infinite;}
-  html.boot-done #boot-splash{animation:boot-out-now .35s ease-out forwards;}
+  html.boot-done #boot-splash{animation:boot-out-now .25s ease-out forwards;}
   @keyframes boot-out{to{opacity:0;visibility:hidden;}}
   @keyframes boot-out-now{to{opacity:0;visibility:hidden;}}
   @keyframes boot-pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
@@ -836,7 +836,7 @@ function init() {
     released = true;
     root.classList.add('boot-done');
   }
-  setTimeout(release, 1200);
+  setTimeout(release, 2500);
   try {
     // The probe text must cover both subsets the page uses: plain latin and the
     // latin-ext diacritics in the name. load() only pulls the ranges it needs.
