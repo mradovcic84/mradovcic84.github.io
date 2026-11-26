@@ -276,19 +276,6 @@
   #lb-cap{font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);text-align:center;}
   #lb-close{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:var(--su);color:var(--tx);font-size:1.05rem;line-height:1;cursor:pointer;}
 
-  /* Work tabs (project switcher). Panels are authored visible; JS adds .tabs-ready to the
-     wrapper before hiding the inactive ones, so a script failure leaves every project shown. */
-  .tablist{display:flex;flex-direction:column;gap:.55rem;position:sticky;top:88px;}
-  .tabbtn{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:.8rem .9rem;background:var(--bg-s);border:1px solid var(--ln);border-radius:14px;color:var(--tx);cursor:pointer;transition:border-color .25s,background .25s,transform .25s;}
-  .tabbtn:hover{border-color:rgba(255,255,255,.22);transform:translateX(3px);}
-  .tabbtn[aria-selected="true"]{border-color:rgba(var(--acc),.55);background:rgba(var(--acc),.07);}
-  .tabbtn .tab-ico{width:38px;height:38px;border-radius:10px;background:rgba(var(--acc),.1);border:1px solid rgba(var(--acc),.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .tabbtn .tab-name{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:500;letter-spacing:-.01em;line-height:1.15;}
-  .tabbtn .tab-tag{display:block;font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-top:.2rem;}
-  .tabbtn[aria-selected="true"] .tab-tag{color:rgba(var(--acc),.9);}
-  .panels{display:flex;flex-direction:column;gap:1.2rem;}
-  .tabwrap.tabs-ready .tabpanel:not(.is-active){display:none;}
-
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     html.reveal-ready [data-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
@@ -312,11 +299,6 @@
     #lightbox{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(4,5,6,.97)!important;}
     .nm{display:none!important;}
     .menu-btn{display:inline-flex;}
-    .pg{grid-template-columns:1fr!important;}
-    .tabwrap{grid-template-columns:1fr!important;}
-    .tablist{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.55rem!important;position:static!important;}
-    .tabbtn{width:auto;}
-    .tabbtn .tab-tag{display:none;}
     .tg{grid-template-columns:1fr!important;}
     .cg{grid-template-columns:repeat(2,1fr)!important;}
     .cred{grid-template-columns:repeat(3,1fr)!important;}
@@ -451,15 +433,15 @@
   <div class="tg" data-reveal="" style="--ad:.26s;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin-bottom:3rem;">
     <div style="padding:1.8rem;background:var(--bg);">
       <div style="font-family:'Geist Mono',monospace;font-size:.68rem;color:var(--lime-d);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem;">Dec 2012 — Sep 2013</div>
-      <div style="font-size:.8rem;color:var(--dim);font-weight:300;margin-bottom:.4rem;">Jadran Galenski laboratorij</div>
+      <div style="font-size:.8rem;color:var(--dim);font-weight:300;margin-bottom:.4rem;">Jadran Galenski Laboratorij</div>
       <div style="font-weight:500;font-size:1rem;margin-bottom:.6rem;letter-spacing:-.01em;">Process Engineer</div>
-      <div style="font-size:.88rem;color:var(--mid);line-height:1.65;font-weight:300;">Manufacturing of semi-solid products (ointments, creams, gels). SOP authoring, employee training, technical-documentation lifecycle &amp; process validation.</div>
+      <div style="font-size:.88rem;color:var(--mid);line-height:1.65;font-weight:300;">Organisation of manufacturing for semi-solid products (ointments, creams, gels, pastes, lotions). SOP authoring, employee training &amp; lifecycle management of technical documentation.</div>
     </div>
     <div style="padding:1.8rem;background:var(--bg);">
       <div style="font-family:'Geist Mono',monospace;font-size:.68rem;color:var(--lime-d);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem;">Apr 2014 — Aug 2014</div>
       <div style="font-size:.8rem;color:var(--dim);font-weight:300;margin-bottom:.4rem;">Zagreb Brewery (Molson Coors)</div>
       <div style="font-weight:500;font-size:1rem;margin-bottom:.6rem;letter-spacing:-.01em;">QC Analyst</div>
-      <div style="font-size:.88rem;color:var(--mid);line-height:1.65;font-weight:300;">In-process and finished-product quality control. Analytical techniques, lab documentation, employee training.</div>
+      <div style="font-size:.88rem;color:var(--mid);line-height:1.65;font-weight:300;">In-process and finished-product QC of critical physical and chemical parameters. Density, extract, ethanol, dissolved oxygen and carbon dioxide, acid-base titration, microbiological analysis.</div>
     </div>
     <div style="padding:1.8rem;background:var(--bg);">
       <div style="font-family:'Geist Mono',monospace;font-size:.68rem;color:var(--lime-d);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem;">Jan 2015 — May 2019</div>
@@ -488,7 +470,6 @@
       <span style="font-size:.84rem;color:var(--mid);padding:.3rem .8rem;border:1px solid var(--ln);border-radius:8px;background:var(--su);font-weight:300;">SOP authoring</span>
       <span style="font-size:.84rem;color:var(--mid);padding:.3rem .8rem;border:1px solid var(--ln);border-radius:8px;background:var(--su);font-weight:300;">Secondary packaging</span>
       <span style="font-size:.84rem;color:var(--mid);padding:.3rem .8rem;border:1px solid var(--ln);border-radius:8px;background:var(--su);font-weight:300;">Batch record review</span>
-      <span style="font-size:.84rem;color:var(--mid);padding:.3rem .8rem;border:1px solid var(--ln);border-radius:8px;background:var(--su);font-weight:300;">OEE / production metrics</span>
     </div>
   </div>
 
@@ -500,109 +481,19 @@
   <div data-reveal="" style="--ad:0s;">
     <span style="font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime-d);">02 — Work</span>
   </div>
-  <h2 data-reveal="" style="--ad:.1s;font-family:'Fraunces',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:1rem 0 1rem;" id="work-h">Tools built for problems I know firsthand.</h2>
-  <p data-reveal="" style="--ad:.17s;font-size:1rem;font-weight:300;color:var(--mid);max-width:600px;line-height:1.72;margin-bottom:3rem;">I don't build from a spec — I build because I've felt the exact friction these tools remove. Every one is an independent personal project, built in my own time, outside my day job and never at or for my employer. And every screenshot below is a live build.</p>
+  <h2 data-reveal="" style="--ad:.1s;font-family:'Fraunces',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:1rem 0 1rem;" id="work-h">A tool built for a problem I know firsthand.</h2>
+  <p data-reveal="" style="--ad:.17s;font-size:1rem;font-weight:300;color:var(--mid);max-width:600px;line-height:1.72;margin-bottom:3rem;">I don't build from a spec — I build because I've felt the exact friction this tool removes. It is an independent personal project, built in my own time, outside my day job and never at or for my employer. And both screenshots below are from a live build.</p>
 
-  <div class="tabwrap" data-reveal="" style="--ad:.05s;display:grid;grid-template-columns:290px 1fr;gap:1.4rem;align-items:start;">
-
-    <div class="tablist" role="tablist" aria-label="Projects" aria-orientation="vertical">
-      <button type="button" role="tab" class="tabbtn" id="tab-satnicapro" aria-controls="panel-satnicapro" aria-selected="true" style="--acc:167,139,250;">
-        <span class="tab-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#A78BFA" stroke-width="1.3"></circle><path d="M9 5.4V9l2.4 1.6" stroke="#A78BFA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-        <span><span class="tab-name">SatnicaPro</span><span class="tab-tag">Multi-tenant SaaS</span></span>
-      </button>
-      <button type="button" role="tab" class="tabbtn" id="tab-materialbook" aria-controls="panel-materialbook" aria-selected="false" tabindex="-1" style="--acc:205,255,74;">
-        <span class="tab-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2" stroke="#CDFF4A" stroke-width="1.3"></rect><line x1="6" y1="6.5" x2="12" y2="6.5" stroke="#CDFF4A" stroke-width="1.1"></line><line x1="6" y1="9.5" x2="12" y2="9.5" stroke="#CDFF4A" stroke-width="1.1"></line><line x1="6" y1="12.5" x2="9" y2="12.5" stroke="#CDFF4A" stroke-width="1.1"></line></svg></span>
-        <span><span class="tab-name">MaterialBook</span><span class="tab-tag">GMP traceability</span></span>
-      </button>
-      <button type="button" role="tab" class="tabbtn" id="tab-shiftbridge" aria-controls="panel-shiftbridge" aria-selected="false" tabindex="-1" style="--acc:94,224,208;">
-        <span class="tab-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 6.5h10M11 4.5l2 2-2 2M15 11.5H5M7 9.5l-2 2 2 2" stroke="#5EE0D0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-        <span><span class="tab-name">ShiftBridge</span><span class="tab-tag">Shift-handover cockpit</span></span>
-      </button>
-      <button type="button" role="tab" class="tabbtn" id="tab-packlog" aria-controls="panel-packlog" aria-selected="false" tabindex="-1" style="--acc:255,122,82;">
-        <span class="tab-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="3.5" height="5" rx="1" fill="#FF7A52"></rect><rect x="7.25" y="7" width="3.5" height="9" rx="1" fill="#FF7A52"></rect><rect x="12.5" y="3" width="3.5" height="13" rx="1" fill="#FF7A52"></rect></svg></span>
-        <span><span class="tab-name">PackLog</span><span class="tab-tag">OEE & packaging tracking</span></span>
-      </button>
-      <button type="button" role="tab" class="tabbtn" id="tab-vialops" aria-controls="panel-vialops" aria-selected="false" tabindex="-1" style="--acc:56,189,248;">
-        <span class="tab-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 2.5h5l4 4v8.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z" stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"></path><path d="M9.5 2.5v4h4" stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"></path><line x1="6" y1="9.5" x2="11" y2="9.5" stroke="#38BDF8" stroke-width="1.1"></line><line x1="6" y1="12" x2="9" y2="12" stroke="#38BDF8" stroke-width="1.1"></line></svg></span>
-        <span><span class="tab-name">VialOps</span><span class="tab-tag">PDF → OPEX parser</span></span>
-      </button>
-    </div>
-
-    <div class="panels">
-      <div role="tabpanel" class="tabpanel is-active" id="panel-satnicapro" aria-labelledby="tab-satnicapro" style="background:var(--bg-s);border:1px solid rgba(167,139,250,.22);border-radius:18px;overflow:hidden;">
-    <div class="shot-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 0;background:var(--bg-s);">
-      <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-        <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Dashboard — shifts &amp; absences today</div>
-        <img class="shot-img" loading="lazy" decoding="async" src="assets/img/satnicapro-dashboard.webp" alt="SatnicaPro dashboard with KPI tiles, today's shift roster and absences" style="width:100%;height:230px;object-fit:cover;object-position:top left;display:block;">
-      </div>
-      <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-        <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Shift roster — plan vs. actual</div>
-        <img class="shot-img" loading="lazy" decoding="async" src="assets/img/satnicapro-roster-matrix.webp" alt="SatnicaPro visual shift roster matrix across the month" style="width:100%;height:230px;object-fit:cover;object-position:top left;display:block;">
-      </div>
-    </div>
-    <div style="padding:1.4rem 2.2rem 2.2rem;display:flex;gap:2.5rem;flex-wrap:wrap;">
-      <div style="flex:1;min-width:260px;">
-        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap;">
-          <div style="width:44px;height:44px;border-radius:12px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#A78BFA" stroke-width="1.3"></circle><path d="M9 5.4V9l2.4 1.6" stroke="#A78BFA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          </div>
-          <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:500;letter-spacing:-.01em;">SatnicaPro</h3>
-          <div style="font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">Multi-tenant SaaS</div>
-        </div>
-        <p style="font-size:.95rem;color:var(--mid);font-weight:300;line-height:1.75;margin-bottom:1.4rem;">A multi-tenant SaaS for work-time tracking, absences, and shift scheduling — built for Croatian companies. Employees log daily attendance (regular &amp; overtime hours, vacation, sick leave); public holidays are computed automatically. Leave runs a full request → approval → balance flow, shifts are planned with templates and a week generator, and every month can be locked and exported to PDF or Excel. Each tenant is isolated by company with Postgres Row-Level Security.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Next.js 16</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">React 19</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Supabase / Postgres</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Stripe</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Tailwind v4</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">TypeScript</span>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:.65rem;min-width:220px;">
-        <div style="font-family:'Geist Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.2rem;">Key features</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Daily time tracking with auto overtime &amp; holiday overlay</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Leave workflow: request → approve → balance deduction</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Shift planning: templates, crews, week generator, roster</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Monthly &amp; annual reports — PDF / Excel, month-locking</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Role-based access (Admin / HR / Employee) + audit log</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Stripe subscriptions with 14-day free trial</div>
-      </div>
-    </div>
-      </div>
-      <div role="tabpanel" class="tabpanel" id="panel-materialbook" aria-labelledby="tab-materialbook" style="background:var(--bg-s);border:1px solid rgba(205,255,74,.14);border-radius:18px;overflow:hidden;">
-      <div class="shot-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 0;background:var(--bg-s);">
-        <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-          <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Batch management</div>
-          <img class="shot-img" loading="lazy" decoding="async" src="assets/img/materialbook-batch-management.webp" alt="MaterialBook batch management" style="width:100%;height:150px;object-fit:cover;object-position:top left;display:block;">
-        </div>
-        <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-          <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Audit trail</div>
-          <img class="shot-img" loading="lazy" decoding="async" src="assets/img/materialbook-audit-log.webp" alt="MaterialBook audit log" style="width:100%;height:150px;object-fit:cover;object-position:top left;display:block;">
-        </div>
-      </div>
-      <div style="padding:1.6rem;display:flex;flex-direction:column;flex:1;">
-        <div style="width:44px;height:44px;border-radius:12px;background:rgba(205,255,74,.09);border:1px solid rgba(205,255,74,.2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;flex-shrink:0;">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2" stroke="#CDFF4A" stroke-width="1.3"></rect><line x1="6" y1="6.5" x2="12" y2="6.5" stroke="#CDFF4A" stroke-width="1.1"></line><line x1="6" y1="9.5" x2="12" y2="9.5" stroke="#CDFF4A" stroke-width="1.1"></line><line x1="6" y1="12.5" x2="9" y2="12.5" stroke="#CDFF4A" stroke-width="1.1"></line></svg>
-        </div>
-        <h3 style="font-family:'Fraunces',serif;font-size:1.45rem;font-weight:500;margin-bottom:.6rem;letter-spacing:-.01em;">MaterialBook</h3>
-        <p style="font-size:.9rem;color:var(--mid);font-weight:300;line-height:1.7;flex:1;">GMP material traceability system with full batch lifecycle management — Active → In Review → Approved → Locked. Role-based access (Admin, Operator, QA Engineer), electronic signatures (21 CFR Part 11), complete audit trail, and PDF export for every batch.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;">
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Flask</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">SQLite</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">21 CFR Part 11</span>
-        </div>
-      </div>
-      </div>
-      <div role="tabpanel" class="tabpanel" id="panel-shiftbridge" aria-labelledby="tab-shiftbridge" style="background:var(--bg-s);border:1px solid rgba(94,224,208,.2);border-radius:18px;overflow:hidden;">
+  <div data-reveal="" style="--ad:.05s;">
+      <div style="background:var(--bg-s);border:1px solid rgba(94,224,208,.2);border-radius:18px;overflow:hidden;">
       <div class="shot-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 0;background:var(--bg-s);">
         <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
           <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Handover cockpit</div>
-          <img class="shot-img" loading="lazy" decoding="async" src="assets/img/shiftbridge-dashboard.webp" alt="ShiftBridge shift-handover dashboard" style="width:100%;height:150px;object-fit:cover;object-position:top left;display:block;">
+          <img class="shot-img" loading="lazy" decoding="async" src="assets/img/shiftbridge-dashboard.webp" alt="ShiftBridge dashboard: open and critical items, items carried too long, and recent handovers across departments" style="width:100%;height:260px;object-fit:cover;object-position:top left;display:block;">
         </div>
         <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
           <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Items &amp; carry-forward</div>
-          <img class="shot-img" loading="lazy" decoding="async" src="assets/img/shiftbridge-handover-items.webp" alt="ShiftBridge handover items with carry-forward" style="width:100%;height:150px;object-fit:cover;object-position:top left;display:block;">
+          <img class="shot-img" loading="lazy" decoding="async" src="assets/img/shiftbridge-handover-items.webp" alt="ShiftBridge handover awaiting acknowledgement, with items carried over from earlier shifts on the same line" style="width:100%;height:260px;object-fit:cover;object-position:top left;display:block;">
         </div>
       </div>
       <div style="padding:1.6rem;display:flex;flex-direction:column;flex:1;">
@@ -611,148 +502,19 @@
         </div>
         <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;flex-wrap:wrap;">
           <h3 style="font-family:'Fraunces',serif;font-size:1.45rem;font-weight:500;letter-spacing:-.01em;">ShiftBridge</h3>
-          <div style="font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">v3.0.0</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">v5.1.0</div>
         </div>
-        <p style="font-size:.9rem;color:var(--mid);font-weight:300;line-height:1.7;flex:1;">A structured shift-handover cockpit for manufacturing lines. Every still-open issue carries forward automatically to the next shift on the same line until someone closes it — nothing is retyped or lost between shifts. Role-based access with department siloing, category/severity tagging, and an append-only audit trail.</p>
+        <p style="font-size:.9rem;color:var(--mid);font-weight:300;line-height:1.7;flex:1;">A multi-department shift-handover app for manufacturing lines. Every still-open issue carries forward automatically to the next shift on the same line until someone closes it — nothing is retyped or lost between shifts. Role-based access with department siloing, a Draft → Submitted → Acknowledged workflow, and an append-only audit trail. Runs as a Windows desktop app, a Docker demo, or an offline Debian server bundle with install, upgrade and rollback. A communication tool between shifts — not a GMP record.</p>
         <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;">
           <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Flask</span>
           <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">SQLite</span>
           <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Bootstrap 5</span>
           <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Desktop .exe</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Docker</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Debian bundle</span>
         </div>
       </div>
       </div>
-      <div role="tabpanel" class="tabpanel" id="panel-packlog" aria-labelledby="tab-packlog" style="background:var(--bg-s);border:1px solid rgba(255,122,82,.18);border-radius:18px;overflow:hidden;">
-    <div class="shot-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 0;background:var(--bg-s);">
-      <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-        <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Session detail — cycle matrix &amp; OEE</div>
-        <img class="shot-img" loading="lazy" decoding="async" src="assets/img/packlog-session-detail.webp" alt="PackLog session detail" style="width:100%;height:230px;object-fit:cover;object-position:top left;display:block;">
-      </div>
-      <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-        <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Analytics — OEE heatmap &amp; Pareto</div>
-        <img class="shot-img" loading="lazy" decoding="async" src="assets/img/packlog-analytics.webp" alt="PackLog analytics" style="width:100%;height:230px;object-fit:cover;object-position:top left;display:block;">
-      </div>
-    </div>
-    <div style="padding:1.2rem 12px .2rem;">
-      <div class="cg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
-        <div style="background:var(--bg);border:1px solid rgba(255,122,82,.22);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--warm);line-height:1;">88.2%</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Avg OEE</div>
-        </div>
-        <div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--tx);line-height:1;">97.5%</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Availability</div>
-        </div>
-        <div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--tx);line-height:1;">89.8%</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Performance</div>
-        </div>
-        <div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--tx);line-height:1;">97.0%</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Quality</div>
-        </div>
-      </div>
-      <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.04em;color:var(--dim);margin-top:.7rem;display:flex;align-items:center;gap:.45rem;">
-        <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--warm);flex-shrink:0;"></span>
-        Live figures — aggregated across 150 closed production sessions on the running instance
-      </div>
-    </div>
-    <div style="padding:1.4rem 2.2rem 2.2rem;display:flex;gap:2.5rem;flex-wrap:wrap;">
-      <div style="flex:1;min-width:260px;">
-        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;">
-          <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,122,82,.09);border:1px solid rgba(255,122,82,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="3.5" height="5" rx="1" fill="#FF7A52"></rect><rect x="7.25" y="7" width="3.5" height="9" rx="1" fill="#FF7A52"></rect><rect x="12.5" y="3" width="3.5" height="13" rx="1" fill="#FF7A52"></rect></svg>
-          </div>
-          <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:500;letter-spacing:-.01em;">PackLog</h3>
-          <div style="font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">v6.11.2</div>
-        </div>
-        <p style="font-size:.95rem;color:var(--mid);font-weight:300;line-height:1.75;margin-bottom:1.4rem;">A production-grade web app for tracking finished-product packaging on shop-floor lines. Operators log 2-hour production cycles per machine; supervisors close shifts and get a full OEE breakdown — Availability × Performance × Quality. Built for real GMP manufacturing, used daily.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Python / Flask</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">SQLite</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Bootstrap 5</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Chart.js</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">PWA</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Gunicorn</span>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:.65rem;min-width:220px;">
-        <div style="font-family:'Geist Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.2rem;">Key features</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>OEE per shift (Availability × Performance × Quality)</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Monthly OEE calendar heatmap with threshold alerts</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Pareto of downtime reasons — actionable, not descriptive</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Live scoreboard for shop-floor tablets / TV screens</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>GMP-ready shift report (A4 print, audit log, role-based)</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Excel batch import, nightly backup, email reminders</div>
-      </div>
-    </div>
-      </div>
-      <div role="tabpanel" class="tabpanel" id="panel-vialops" aria-labelledby="tab-vialops" style="background:var(--bg-s);border:1px solid rgba(56,189,248,.22);border-radius:18px;overflow:hidden;">
-    <div class="shot-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 0;background:var(--bg-s);">
-      <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-        <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Desktop app — folder in, one click</div>
-        <img class="shot-img" loading="lazy" decoding="async" src="assets/img/vialops-run-summary.webp" alt="VialOps desktop app after a run: 296 reports parsed, 33.1% mean OEE, 1.31% reject rate, 296/296 data integrity checks passed" style="width:100%;height:230px;object-fit:cover;object-position:top left;display:block;">
-      </div>
-      <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
-        <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);">Output — styled OPEX workbook (Reports sheet)</div>
-        <img class="shot-img" loading="lazy" decoding="async" src="assets/img/vialops-opex-excel-report.webp" alt="Generated OPEX Excel Reports sheet — one row per batch with an OEE colour-scale, reject-rate heat and every arithmetic self-check reading OK" style="width:100%;height:230px;object-fit:cover;object-position:top left;display:block;">
-      </div>
-    </div>
-    <div style="padding:1.2rem 12px .2rem;">
-      <div class="cg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
-        <div style="background:var(--bg);border:1px solid rgba(56,189,248,.22);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:#38BDF8;line-height:1;">296</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Reports parsed</div>
-        </div>
-        <div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--tx);line-height:1;">4</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Vendor layouts</div>
-        </div>
-        <div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--tx);line-height:1;">21</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Fields per report</div>
-        </div>
-        <div style="background:var(--bg);border:1px solid rgba(67,209,122,.28);border-radius:10px;padding:.9rem 1rem;text-align:center;">
-          <div style="font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:#43D17A;line-height:1;">296/296</div>
-          <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:.45rem;">Passed self-check</div>
-        </div>
-      </div>
-      <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.04em;color:var(--dim);margin-top:.7rem;display:flex;align-items:center;gap:.45rem;">
-        <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#38BDF8;flex-shrink:0;"></span>
-        Real run — 300 batch-report PDFs in, 296 parsed; 4 unreadable ones skipped, not guessed
-      </div>
-    </div>
-    <div style="padding:1.4rem 2.2rem 2.2rem;display:flex;gap:2.5rem;flex-wrap:wrap;">
-      <div style="flex:1;min-width:260px;">
-        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap;">
-          <div style="width:44px;height:44px;border-radius:12px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 2.5h5l4 4v8.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z" stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"></path><path d="M9.5 2.5v4h4" stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"></path><line x1="6" y1="9.5" x2="11" y2="9.5" stroke="#38BDF8" stroke-width="1.1"></line><line x1="6" y1="12" x2="9" y2="12" stroke="#38BDF8" stroke-width="1.1"></line></svg>
-          </div>
-          <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:500;letter-spacing:-.01em;">VialOps</h3>
-          <div style="font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">Capability demo</div>
-        </div>
-        <p style="font-size:.95rem;color:var(--mid);font-weight:300;line-height:1.75;margin-bottom:1.4rem;">A PDF → Excel parser I built to prove out a hard extraction problem end-to-end: turn a folder of machine batch-report PDFs — four different vendor layouts — into one clean OPEX workbook. It fingerprints each PDF's layout, pulls ~21 fields per report, runs arithmetic self-checks (infeed = good + rejects + samples; OEE = availability × performance × quality), and skips anything it can't read with confidence instead of guessing.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">Python</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">pdfplumber</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">openpyxl</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">pandas</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">customtkinter</span>
-          <span style="font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);">reportlab</span>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:.65rem;min-width:220px;">
-        <div style="font-family:'Geist Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.2rem;">Key features</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Layout fingerprinting — auto-detects each vendor's PDF format</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Arithmetic self-checks flag inconsistent reports for review</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Unrecognised layouts skipped, never guessed</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Field-level accuracy scored against ground-truth JSON</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Styled workbook — Overview · Reports · By Machine · By Product</div>
-        <div style="font-size:.88rem;color:var(--mid);font-weight:300;display:flex;gap:.6rem;align-items:flex-start;"><span style="color:var(--lime);flex-shrink:0;">→</span>Threaded desktop UI stays responsive across 100+ files</div>
-      </div>
-    </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -761,27 +523,27 @@
   <div data-reveal="" class="cred" style="--ad:0s;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:16px;overflow:hidden;">
     <div style="padding:1.6rem 1.2rem;background:var(--bg);text-align:center;">
       <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:500;color:var(--lime);line-height:1;margin-bottom:.5rem;">MSc</div>
-      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Bioprocess Engineering</div>
+      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Bioprocess Engineering<br>University of Zagreb</div>
     </div>
     <div style="padding:1.6rem 1.2rem;background:var(--bg);text-align:center;">
-      <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:500;color:var(--tx);line-height:1;margin-bottom:.5rem;">10+</div>
-      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Years in pharma operations</div>
+      <div style="font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:.5rem;">AWS AI<br>Practitioner</div>
+      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">In progress</div>
     </div>
     <div style="padding:1.6rem 1.2rem;background:var(--bg);text-align:center;">
       <div style="font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:.5rem;">Google PM<br>&amp; Analytics</div>
-      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Professional certificates</div>
+      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Professional <span style="white-space:nowrap;">certificates · 2025</span></div>
     </div>
     <div style="padding:1.6rem 1.2rem;background:var(--bg);text-align:center;">
       <div style="font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:.5rem;">Python for<br>Everybody</div>
-      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">University of Michigan</div>
+      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">University of Michigan<br>2026</div>
     </div>
     <div style="padding:1.6rem 1.2rem;background:var(--bg);text-align:center;">
       <div style="font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:.5rem;">Six Sigma<br>Yellow Belt</div>
       <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Lean &amp; process improvement</div>
     </div>
     <div style="padding:1.6rem 1.2rem;background:var(--bg);text-align:center;">
-      <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:500;color:var(--tx);line-height:1;margin-bottom:.5rem;">EU</div>
-      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Zagreb · Remote-ready</div>
+      <div style="font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:.5rem;">MDCP CAPA<br>Investigator</div>
+      <div style="font-size:.78rem;color:var(--mid);font-weight:300;">Pfizer internal certificate</div>
     </div>
   </div>
 </section>
@@ -955,40 +717,6 @@ function init() {
       });
     });
     lb.addEventListener('click', closeLb);
-  }
-
-  // Project tabs: click an app name to swap the detail panel. Panels are authored visible;
-  // we add .tabs-ready (which hides inactive panels) only once JS is running, so a script
-  // failure leaves every project on the page.
-  var tabwrap = document.querySelector('.tabwrap');
-  if (tabwrap) {
-    var tabs = Array.prototype.slice.call(tabwrap.querySelectorAll('[role="tab"]'));
-    var panels = Array.prototype.slice.call(tabwrap.querySelectorAll('[role="tabpanel"]'));
-    if (tabs.length && panels.length) {
-      var selectTab = function(tab, focus) {
-        tabs.forEach(function(t) {
-          var on = t === tab;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.tabIndex = on ? 0 : -1;
-        });
-        panels.forEach(function(p) {
-          p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls'));
-        });
-        if (focus) tab.focus();
-      };
-      tabs.forEach(function(tab, i) {
-        tab.addEventListener('click', function() { selectTab(tab, false); });
-        tab.addEventListener('keydown', function(e) {
-          var n = null;
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-          else if (e.key === 'Home') n = tabs[0];
-          else if (e.key === 'End') n = tabs[tabs.length - 1];
-          if (n) { e.preventDefault(); selectTab(n, true); }
-        });
-      });
-      tabwrap.classList.add('tabs-ready');
-    }
   }
 
   document.addEventListener('keydown', function(e) {

@@ -15,7 +15,7 @@ There is no build system, package.json, linter, or test suite in the repo. `inde
 Assets are normal files:
 
 - `assets/fonts/*.woff2` — 8 files: Fraunces (roman + italic) and Geist and Geist Mono, each in `latin` and `latin-ext`.
-- `assets/img/*.webp` — 10 app screenshots.
+- `assets/img/*.webp` — 2 ShiftBridge screenshots.
 
 It used to be a 1.46 MB single file produced by a custom asset bundler, with every asset base64-inlined and the real page JSON-stringified inside a `<script>` tag. That is gone (see `docs/superpowers/specs/2026-08-18-unbundle-assets-design.md`). If you find instructions anywhere about `__bundler/manifest`, `__bundler/template`, or escaping `</` → `<\/`, they are stale — the bundler's source never existed in this repo and the format is no longer used.
 
@@ -29,7 +29,7 @@ Note that `→`, `✉` and `✕` already render from a system font — they fall
 
 ### Adding or changing a screenshot
 
-Drop the webp into `assets/img/` and point the `<img src>` at it. Keep `loading="lazy"`. Screenshots inside inactive tab panels are never downloaded, which is most of why a real visit costs ~460 KB instead of the whole library.
+Drop the webp into `assets/img/` and point the `<img src>` at it. Keep `loading="lazy"`, so a screenshot below the fold is not downloaded until the visitor scrolls near it.
 
 ## Runtime gotchas
 
