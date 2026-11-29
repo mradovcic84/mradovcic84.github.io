@@ -25,6 +25,8 @@ The woff2 files contain only the glyphs this page needs: everything rendered on 
 
 **If you add copy with a character outside that set, it silently falls back to a system font.** Nothing errors, nothing warns — the glyph just looks wrong. Greek, Cyrillic, Vietnamese and box-drawing characters are all absent. If new copy needs them, re-subset from unsubsetted sources (Google Fonts) rather than editing the woff2 files.
 
+The files are also **instanced to the weights the page uses**: Fraunces roman 400–500, Fraunces italic a static 400 (there is no italic 500 face), Geist 300–600, Geist Mono 400–500. Copy set in a weight outside those ranges is faux-bolded or snapped — re-instance from the unsubsetted sources if a design needs it.
+
 Note that `→`, `✉` and `✕` already render from a system font — they fall outside every subset's `unicode-range`, and did so before subsetting too.
 
 ### Adding or changing a screenshot
@@ -35,11 +37,11 @@ Drop the webp into `assets/img/` and point the `<img src>` at it. Keep `loading=
 
 - The inline script runs at the end of `<body>`; keep the readyState guard (`if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init); else init();`).
 - Never hide content with plain CSS that depends on JS to un-hide. Gate hiding behind a JS-added class (e.g. `html.reveal-ready [data-reveal]{opacity:0}`) so a script failure leaves everything visible.
-- Project-card hover is pure CSS (`[data-card]:hover` with `!important` border-color). Don't reintroduce JS hover handlers — a past version wiped each card's per-accent border color on mouseleave.
+- Hover effects are pure CSS. Don't reintroduce JS hover handlers — a past version wiped each card's per-accent border color on mouseleave.
 - The page must appear **in one step**. Three mechanisms keep it that way; don't remove any:
   - `init()` splits `[data-reveal]` elements into above/below the fold **before** adding `.reveal-ready`, and marks the above-fold ones `.in` in the same style recalc. Measuring the fold *after* adding `.reveal-ready` flushes styles, lets the browser compute `opacity:0`, and re-arms the very stagger this avoids — the site then opens as a bare nav bar and assembles the hero over ~1s.
   - `#boot-splash` covers the page until the webfonts resolve (`document.fonts.load()` → `document.fonts.ready`, JS cap 2500 ms), otherwise the hero paints in fallback faces and reflows. It also dismisses itself from CSS at 3 s so no script failure can strand the page behind it. **The CSS delay must stay above the JS cap** — when it was below, the backstop cleared the splash while fonts were still loading, which is the exact flash the splash exists to prevent. Both are main-thread timers, so under heavy font decode they fire later than nominal; treat them as an upper bound, not a schedule.
-  - The eight font files are `<link rel="preload">`ed. Keep `crossorigin` on every one — fonts fetch in CORS mode, and omitting it causes a silent *duplicate* download rather than an error.
+  - Six font files are `<link rel="preload">`ed: the four latin files plus Geist and Geist Mono latin-ext, which carry the Č/Ć of the name. The Fraunces latin-ext files are deliberately not preloaded because no Fraunces copy uses latin-ext glyphs — if that changes, preload them again and add the text to the `init()` font probe. Keep `crossorigin` on every one — fonts fetch in CORS mode, and omitting it causes a silent *duplicate* download rather than an error.
 - Page background and the `#boot-splash` background must stay `#08090A`, and `color-scheme: dark` must stay on `html`. Without it the browser paints a white canvas before the CSS lands.
 
 ## Validating changes
@@ -55,5 +57,6 @@ Serve the folder over HTTP and load it with Playwright using `channel: 'msedge'`
 
 ## Other files
 
-- `og-image.png` — referenced by the OG/Twitter meta tags in `index.html`; keep 1200×630.
+- `og-image.png` — referenced by the OG/Twitter meta tags in `index.html`; keep 1200×630, saved as opaque RGB (well under 300 KB so chat apps show the preview).
+- `apple-touch-icon.png` (180×180) and `favicon.ico` — linked from both `index.html` and `404.html`.
 - `docs/superpowers/` — the design spec and implementation plan for the un-bundling.
