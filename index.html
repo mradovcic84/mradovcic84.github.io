@@ -3,14 +3,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090A">
-<title>Mate Radovčić — Pharma Production &amp; Manufacturing Software</title>
-<meta name="description" content="Production Coordinator at Pfizer/Hospira Zagreb: 10+ years in GMP pharma manufacturing, MSc Bioprocess Engineering. I also build software for manufacturing teams.">
+<title>Mate Radovčić — Pharma Manufacturing &amp; Digital Operations</title>
+<meta name="description" content="Production Coordinator at Pfizer/Hospira Zagreb: 10+ years in GMP pharma manufacturing, MSc Bioprocess Engineering. I build shop-floor software and am open to MES and digital manufacturing roles.">
 <link rel="canonical" href="https://mradovcic84.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mradovcic84.github.io/">
-<meta property="og:title" content="Mate Radovčić — Pharma Production &amp; Manufacturing Software">
-<meta property="og:description" content="Production Coordinator at Pfizer/Hospira Zagreb: 10+ years in GMP pharma manufacturing, MSc Bioprocess Engineering. I also build software for manufacturing teams.">
+<meta property="og:title" content="Mate Radovčić — Pharma Manufacturing &amp; Digital Operations">
+<meta property="og:description" content="Production Coordinator at Pfizer/Hospira Zagreb: 10+ years in GMP pharma manufacturing, MSc Bioprocess Engineering. I build shop-floor software and am open to MES and digital manufacturing roles.">
 <meta property="og:image" content="https://mradovcic84.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
 <meta property="og:image:alt" content="Mate Radovčić — Pharmaceutical operations professional. Production Coordinator, Pfizer / Hospira Zagreb.">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mate Radovčić — Pharma Production &amp; Manufacturing Software">
-<meta name="twitter:description" content="Production Coordinator at Pfizer/Hospira Zagreb. 10+ years in GMP pharma manufacturing. Also builds software for manufacturing teams.">
+<meta name="twitter:title" content="Mate Radovčić — Pharma Manufacturing &amp; Digital Operations">
+<meta name="twitter:description" content="Production Coordinator at Pfizer/Hospira Zagreb. 10+ years in GMP pharma manufacturing. Builds shop-floor software; open to MES and digital manufacturing roles.">
 <meta name="twitter:image" content="https://mradovcic84.github.io/og-image.png">
 <meta name="twitter:image:alt" content="Mate Radovčić — Pharmaceutical operations professional. Production Coordinator, Pfizer / Hospira Zagreb.">
 
@@ -214,6 +214,15 @@
     --tx:#FBFBF9; --mid:#B4B8BD; --dim:#82878E;
     --lime:#CDFF4A; --lime-d:#A6CC3B;
     --cyan:#5EE0D0; --warm:#FF7A52;
+    /* Type scale for Geist / Geist Mono UI text. Use these instead of ad-hoc sizes;
+       nothing on the page goes below --fs-xs (12px). Fraunces display sizes stay
+       on their own clamp()s. */
+    --fs-xs:.75rem;     /* 12px — mono labels, eyebrows, tags, captions */
+    --fs-sm:.8125rem;   /* 13px — secondary meta: orgs, fact labels, footer */
+    --fs-md:.875rem;    /* 14px — card text, chips, buttons, nav */
+    --fs-base:1rem;     /* 16px — card titles, project description */
+    --fs-lead:1.0625rem;/* 17px — section lead paragraphs */
+    --fs-hero:1.125rem; /* 18px — hero lead paragraph */
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-font-smoothing:antialiased;color-scheme:dark;}
@@ -243,31 +252,35 @@
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px;}
 
   .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-  .skip{position:absolute;left:1rem;top:-4rem;z-index:10001;padding:.6rem 1rem;background:var(--lime);color:#08090A;border-radius:8px;text-decoration:none;font-size:.85rem;font-weight:500;}
+  .skip{position:absolute;left:1rem;top:-4rem;z-index:10001;padding:.6rem 1rem;background:var(--lime);color:#08090A;border-radius:8px;text-decoration:none;font-size:var(--fs-md);font-weight:500;}
   .skip:focus{top:1rem;}
   main:focus{outline:none;}
   h3,h4{font:inherit;}
-  .eyebrow{font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime-d);}
-  .label{font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:1rem;}
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--lime-d);}
+  .label{font-family:'Geist Mono',monospace;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:1rem;}
   .chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;}
-  .chips li{font-size:.84rem;color:var(--mid);padding:.3rem .8rem;border:1px solid var(--ln);border-radius:8px;background:var(--su);font-weight:300;}
+  .chips li{font-size:var(--fs-md);color:var(--mid);padding:.3rem .8rem;border:1px solid var(--ln);border-radius:8px;background:var(--su);font-weight:400;}
   .tg > div{padding:1.8rem;background:var(--bg);}
   .tg .now{background:var(--bg-s);box-shadow:inset 0 2px 0 var(--lime);}
-  .tg .when{font-family:'Geist Mono',monospace;font-size:.68rem;color:var(--lime-d);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem;}
-  .tg .org{font-size:.8rem;color:var(--dim);font-weight:300;margin-bottom:.4rem;}
-  .tg h3{font-weight:500;font-size:1rem;margin-bottom:.6rem;letter-spacing:-.01em;}
-  .tg p{font-size:.88rem;color:var(--mid);line-height:1.65;font-weight:300;}
+  .tg .when{font-family:'Geist Mono',monospace;font-size:var(--fs-xs);color:var(--lime-d);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem;}
+  .tg .org{font-size:var(--fs-sm);color:var(--dim);font-weight:400;margin-bottom:.4rem;}
+  .tg h3{font-weight:500;font-size:var(--fs-base);margin-bottom:.6rem;letter-spacing:-.01em;}
+  .tg p{font-size:var(--fs-md);color:var(--mid);line-height:1.65;font-weight:400;}
   .cred > div{padding:1.4rem 1.2rem;background:var(--bg);}
   .cred h4{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:.45rem;}
-  .cred p{font-size:.78rem;color:var(--mid);font-weight:300;line-height:1.5;}
+  .cred p{font-size:var(--fs-sm);color:var(--mid);font-weight:400;line-height:1.5;}
   .cred .wip{color:var(--dim);}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.88rem 1.75rem;border:1px solid var(--ln);color:var(--tx);border-radius:100px;font-size:.9rem;text-decoration:none;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.88rem 1.75rem;border:1px solid var(--ln);color:var(--tx);border-radius:100px;font-size:var(--fs-md);text-decoration:none;}
   .btn.primary{background:var(--lime);border-color:var(--lime);color:#08090A;font-weight:500;}
-  .tag{font-family:'Geist Mono',monospace;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);}
-  .spec{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.4rem;margin-top:1.2rem;font-size:.88rem;color:var(--mid);font-weight:300;line-height:1.6;max-width:72ch;}
-  .spec dt{font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:.2rem;}
-  .shot-label{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.3rem .5rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);}
+  .tag{font-family:'Geist Mono',monospace;font-size:var(--fs-xs);padding:.25rem .6rem;border-radius:6px;background:var(--su);border:1px solid var(--ln);color:var(--mid);}
+  .spec{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.4rem;font-size:var(--fs-md);color:var(--mid);font-weight:400;line-height:1.6;max-width:72ch;}
+  .spec dt{font-family:'Geist Mono',monospace;font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:.15rem;}
+  .shot-label{font-family:'Geist Mono',monospace;font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.4rem .6rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);}
+  /* "click to enlarge" for mouse, "tap to enlarge" on touch screens */
+  .hint-tap{display:none;}
+  @media(hover:none){.hint-click{display:none;}.hint-tap{display:inline;}}
   .shot{border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
+  .shot picture{display:block;}
   .shot-img{width:100%;height:auto;display:block;}
   .shot-img.crop{height:340px;object-fit:cover;object-position:top left;}
 
@@ -280,14 +293,14 @@
   #mnav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(8,9,10,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--ln);}
   #mnav.open{display:block;}
   @media(min-width:821px){#mnav.open{display:none;}}
-  #mnav a{display:block;padding:1rem 1.5rem;color:var(--mid);text-decoration:none;font-size:.95rem;border-top:1px solid var(--ln-s);}
+  #mnav a{display:block;padding:1rem 1.5rem;color:var(--mid);text-decoration:none;font-size:var(--fs-base);border-top:1px solid var(--ln-s);}
 
   /* Screenshot lightbox */
   .shot-img{cursor:zoom-in;}
   #lightbox{position:fixed;inset:0;z-index:300;background:rgba(4,5,6,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3.5rem 1.25rem 2rem;cursor:zoom-out;}
   #lightbox[hidden]{display:none;}
   #lightbox img{max-width:min(1200px,94vw);max-height:80vh;width:auto;height:auto;border-radius:10px;border:1px solid var(--ln);box-shadow:0 30px 80px rgba(0,0,0,.6);}
-  #lb-cap{font-size:.85rem;font-weight:300;color:var(--mid);text-align:center;max-width:70ch;}
+  #lb-cap{font-size:var(--fs-md);font-weight:400;color:var(--mid);text-align:center;max-width:70ch;}
   #lb-close{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:var(--su);color:var(--tx);font-size:1.05rem;line-height:1;cursor:pointer;}
 
   @media(prefers-reduced-motion:reduce){
@@ -322,12 +335,13 @@
     .hero-pad{padding-top:8rem!important;padding-bottom:3rem!important;}
     #background{padding-top:4.5rem!important;padding-bottom:4.5rem!important;}
     #work,#contact{padding-bottom:4.5rem!important;}
-    .badge{font-size:.67rem!important;white-space:normal!important;}
+    .badge{white-space:normal!important;}
     .cta-inner{padding:3rem 1.6rem!important;}
     .facts{gap:1.5rem 2.5rem!important;}
   }
   @media(max-width:600px){
-    .shot-img.crop{height:260px;}
+    /* Phones get a legible detail crop via <picture>; show it uncropped. */
+    .shot-img.crop{height:auto;}
     .spec{grid-template-columns:1fr;gap:.15rem;}
     .spec dd{margin-bottom:.6rem;}
   }
@@ -335,18 +349,16 @@
     .wp{padding-left:1.25rem!important;padding-right:1.25rem!important;}
     .cred{grid-template-columns:repeat(2,1fr)!important;}
     .hero-pad{padding-top:7rem!important;}
-    .badge{font-size:.62rem!important;}
     .badge-x{display:none;}
     .hero-pad h1{font-size:clamp(2.3rem,12.5vw,3rem)!important;}
-    .cta-row > a{flex:1 1 calc(50% - .4rem);}
+    .cta-row > a{flex:1 1 calc(50% - .4rem);padding-left:1rem;padding-right:1rem;}
     .cta-row > a:first-child{flex-basis:100%;}
-    .cta-row .cv-hero{display:none;}
     .facts > div{flex:1 1 40%!important;}
   }
 </style>
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://mradovcic84.github.io/#page", "url": "https://mradovcic84.github.io/", "name": "Mate Radovčić — Pharma Production & Manufacturing Software", "inLanguage": "en", "dateModified": "2026-12-02", "mainEntity": {"@id": "https://mradovcic84.github.io/#me"}}, {"@type": "Person", "@id": "https://mradovcic84.github.io/#me", "name": "Mate Radovčić", "jobTitle": "Production Coordinator", "url": "https://mradovcic84.github.io/", "email": "mailto:mradovcic84@gmail.com", "worksFor": {"@type": "Organization", "name": "Pfizer", "url": "https://www.pfizer.com"}, "address": {"@type": "PostalAddress", "addressLocality": "Zagreb", "addressCountry": "HR"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Zagreb"}, "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MSc Bioprocess Engineering"}, "knowsAbout": ["GMP manufacturing", "CAPA management", "Change control", "Validation and qualification (URS, FAT, SAT, C&Q)", "Serialization / Track & Trace", "Medical device combination products", "Packaging line automation", "Lean / OPEX", "SAP", "MES", "Veeva eQMS", "TrackWise", "Python", "Flask"], "sameAs": ["https://www.linkedin.com/in/mate-radovcic", "https://github.com/mradovcic84"]}, {"@type": "SoftwareApplication", "name": "ShiftBridge", "softwareVersion": "5.3.0", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Debian Linux, Docker, Web", "description": "Multi-department shift-handover app for pharma manufacturing with automatic carry-forward of open items, role-based access, Active Directory sign-in over LDAPS and an append-only audit trail.", "author": {"@id": "https://mradovcic84.github.io/#me"}, "screenshot": "https://mradovcic84.github.io/assets/img/shiftbridge-dashboard.webp"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://mradovcic84.github.io/#page", "url": "https://mradovcic84.github.io/", "name": "Mate Radovčić — Pharma Manufacturing & Digital Operations", "inLanguage": "en", "dateModified": "2026-12-07", "mainEntity": {"@id": "https://mradovcic84.github.io/#me"}}, {"@type": "Person", "@id": "https://mradovcic84.github.io/#me", "name": "Mate Radovčić", "jobTitle": "Production Coordinator", "url": "https://mradovcic84.github.io/", "email": "mailto:mradovcic84@gmail.com", "worksFor": {"@type": "Organization", "name": "Pfizer", "url": "https://www.pfizer.com"}, "address": {"@type": "PostalAddress", "addressLocality": "Zagreb", "addressCountry": "HR"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Zagreb"}, "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MSc Bioprocess Engineering"}, "knowsAbout": ["GMP manufacturing", "CAPA management", "Change control", "Validation and qualification (URS, FAT, SAT, C&Q)", "Serialization / Track & Trace", "Medical device combination products", "Packaging line automation", "Lean / OPEX", "SAP", "MES", "Veeva eQMS", "TrackWise", "Python", "Flask"], "sameAs": ["https://www.linkedin.com/in/mate-radovcic", "https://github.com/mradovcic84"]}, {"@type": "SoftwareApplication", "name": "ShiftBridge", "softwareVersion": "5.3.0", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Debian Linux, Docker, Web", "description": "Multi-department shift-handover app for pharma manufacturing with automatic carry-forward of open items, role-based access, Active Directory sign-in over LDAPS and an append-only audit trail.", "author": {"@id": "https://mradovcic84.github.io/#me"}, "screenshot": "https://mradovcic84.github.io/assets/img/shiftbridge-dashboard.webp"}]}
 </script>
 </head>
 <body>
@@ -358,7 +370,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 104">
   <text x="120" y="48" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#FBFBF9">MR</text>
   <rect class="pulse" x="105" y="62" width="30" height="2" rx="1" fill="#CDFF4A"></rect>
-  <text x="120" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" fill="#82878E">Pharma Production &amp; Manufacturing Software</text>
+  <text x="120" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" fill="#82878E">Pharma Manufacturing &amp; Digital Operations</text>
 </svg>
 </div>
 
@@ -371,17 +383,17 @@
 <!-- NAV -->
 <nav class="topnav" aria-label="Primary" style="position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(8,9,10,.68);border-bottom:1px solid var(--ln-s);">
   <div class="wp" style="max-width:1120px;margin:0 auto;padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;">
-    <a href="#top" style="font-family:'Geist Mono',monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:.55rem;">
+    <a href="#top" style="font-family:'Geist Mono',monospace;font-size:var(--fs-sm);letter-spacing:.06em;text-transform:uppercase;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:.55rem;">
       <span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);flex-shrink:0;"></span>
       M. Radovčić
     </a>
     <div class="nm" style="display:flex;align-items:center;gap:2rem;">
-      <a class="nl" href="#background" style="font-size:.84rem;color:var(--mid);text-decoration:none;">Background</a>
-      <a class="nl" href="#work" style="font-size:.84rem;color:var(--mid);text-decoration:none;">Work</a>
-      <a class="nl" href="#contact" style="font-size:.84rem;color:var(--mid);text-decoration:none;">Contact</a>
+      <a class="nl" href="#background" style="font-size:var(--fs-md);color:var(--mid);text-decoration:none;">Background</a>
+      <a class="nl" href="#work" style="font-size:var(--fs-md);color:var(--mid);text-decoration:none;">Work</a>
+      <a class="nl" href="#contact" style="font-size:var(--fs-md);color:var(--mid);text-decoration:none;">Contact</a>
     </div>
     <div style="display:flex;gap:.65rem;align-items:center;">
-      <a href="#contact" style="font-size:.8rem;font-weight:500;padding:.48rem 1.25rem;background:var(--lime);color:#08090A;border-radius:100px;text-decoration:none;">Get in touch</a>
+      <a href="#contact" style="font-size:var(--fs-sm);font-weight:500;padding:.48rem 1.25rem;background:var(--lime);color:#08090A;border-radius:100px;text-decoration:none;">Get in touch</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
       </button>
@@ -397,54 +409,54 @@
 <main id="main" tabindex="-1" style="position:relative;z-index:2;">
 
 <!-- HERO -->
-<header id="top" class="wp hero-pad" style="max-width:1120px;margin:0 auto;padding:9rem 2.5rem 6rem;">
+<header id="top" class="wp hero-pad" style="max-width:1120px;margin:0 auto;padding:9rem 2.5rem 4.5rem;">
 
-  <div data-reveal="" class="badge" style="--ad:0s;display:inline-flex;align-items:center;gap:.65rem;margin-bottom:2rem;font-size:.75rem;color:var(--mid);padding:.38rem .95rem;border:1px solid var(--ln);border-radius:100px;background:var(--su);letter-spacing:.02em;">
-    <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0;"></span>
-    <span><span style="color:var(--tx);font-weight:500;">Mate Radovčić</span> · Production Coordinator<span class="badge-x"> · Pfizer / Hospira Zagreb</span></span>
+  <div data-reveal="" class="badge" style="--ad:0s;display:inline-flex;align-items:center;gap:.65rem;margin-bottom:2rem;font-size:var(--fs-xs);color:var(--mid);padding:.38rem .95rem;border:1px solid var(--ln);border-radius:100px;background:var(--su);letter-spacing:.02em;">
+    <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);flex-shrink:0;"></span>
+    <span><span style="color:var(--tx);font-weight:500;">Mate Radovčić</span> · Open to MES &amp; digital manufacturing roles<span class="badge-x"> · Zagreb, hybrid or remote</span></span>
   </div>
 
   <h1 data-reveal="" style="--ad:.12s;font-family:'Fraunces',serif;font-size:clamp(3rem,6.8vw,5.8rem);font-weight:400;line-height:1.02;letter-spacing:-.025em;max-width:22ch;margin-bottom:1.8rem;">
     Over a decade on the GMP floor. <em style="font-style:italic;color:var(--lime);">Now building better tools for it.</em>
   </h1>
 
-  <p data-reveal="" style="--ad:.24s;font-size:1.12rem;font-weight:300;color:var(--mid);max-width:600px;line-height:1.75;margin-bottom:2.4rem;">
+  <p data-reveal="" style="--ad:.24s;font-size:var(--fs-hero);font-weight:400;color:var(--mid);max-width:600px;line-height:1.75;margin-bottom:2.4rem;">
     10+ years in secondary packaging at Pfizer / Hospira Zagreb — from Process Engineer to Production Coordinator for a team of 50 across three shifts. I've led equipment introductions from URS through FAT/SAT and C&amp;Q, owned CAPA investigations for combination products and run the Lean PCT for my department. In my own time I build shop-floor software, so I can talk to IT, QA and the line in the same meeting.
   </p>
 
   <div data-reveal="" class="cta-row" style="--ad:.34s;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-bottom:3rem;">
     <a href="#contact" class="btn primary">Get in touch <span aria-hidden="true">→</span></a>
     <a href="#work" class="btn">See what I've built</a>
-    <a href="Mate_Radovcic_CV.pdf" class="btn cv-hero" target="_blank" rel="noopener">View CV<span class="sr-only"> (PDF, opens in new tab)</span></a>
+    <a href="Mate_Radovcic_CV.pdf" class="btn" target="_blank" rel="noopener">CV (PDF)<span class="sr-only">, opens in new tab</span></a>
   </div>
 
   <div data-reveal="" class="facts" style="--ad:.46s;display:flex;flex-wrap:wrap;gap:2rem 4rem;padding-top:2.2rem;border-top:1px solid var(--ln-s);">
     <div>
       <div style="font-family:'Fraunces',serif;font-size:2.1rem;font-weight:500;line-height:1;color:var(--tx);">10+</div>
-      <div style="font-size:.78rem;color:var(--mid);margin-top:.3rem;font-weight:300;">Years in GMP manufacturing</div>
+      <div style="font-size:var(--fs-sm);color:var(--mid);margin-top:.35rem;font-weight:400;">Years in GMP manufacturing</div>
     </div>
     <div>
       <div style="font-family:'Fraunces',serif;font-size:2.1rem;font-weight:500;line-height:1;color:var(--tx);">50</div>
-      <div style="font-size:.78rem;color:var(--mid);margin-top:.3rem;font-weight:300;">People across 3 shifts</div>
+      <div style="font-size:var(--fs-sm);color:var(--mid);margin-top:.35rem;font-weight:400;">People across 3 shifts</div>
     </div>
     <div>
       <div style="font-family:'Fraunces',serif;font-size:2.1rem;font-weight:500;line-height:1;color:var(--tx);">4</div>
-      <div style="font-size:.78rem;color:var(--mid);margin-top:.3rem;font-weight:300;">Cartoning machines, URS → C&amp;Q</div>
+      <div style="font-size:var(--fs-sm);color:var(--mid);margin-top:.35rem;font-weight:400;">Cartoning machines, URS → C&amp;Q</div>
     </div>
     <div>
-      <div style="font-family:'Fraunces',serif;font-size:2.1rem;font-weight:500;line-height:1;color:var(--lime);">EU</div>
-      <div style="font-size:.78rem;color:var(--mid);margin-top:.3rem;font-weight:300;">Zagreb · on-site, hybrid or remote</div>
+      <div style="font-family:'Fraunces',serif;font-size:2.1rem;font-weight:500;line-height:1;color:var(--lime);">3,000+</div>
+      <div style="font-size:var(--fs-sm);color:var(--mid);margin-top:.35rem;font-weight:400;">Automated tests in ShiftBridge</div>
     </div>
   </div>
 
 </header>
 
 <!-- BACKGROUND -->
-<section id="background" aria-labelledby="bg-h" class="wp" style="max-width:1120px;margin:0 auto;padding:7rem 2.5rem;">
+<section id="background" aria-labelledby="bg-h" class="wp" style="max-width:1120px;margin:0 auto;padding:5rem 2.5rem 6rem;">
 
   <div data-reveal="" style="--ad:0s;"><span class="eyebrow">Background</span></div>
   <h2 data-reveal="" style="--ad:.1s;font-family:'Fraunces',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:1rem 0 1.5rem;" id="bg-h">Where the experience comes from.</h2>
-  <p data-reveal="" style="--ad:.18s;font-size:1.02rem;font-weight:300;color:var(--mid);max-width:660px;line-height:1.78;margin-bottom:3.5rem;">
+  <p data-reveal="" style="--ad:.18s;font-size:var(--fs-lead);font-weight:400;color:var(--mid);max-width:660px;line-height:1.78;margin-bottom:3.5rem;">
     I joined Hospira Zagreb — now Pfizer — in 2015 as a Process Engineer in secondary packaging, manufacturing parenterals, vials, and cytostatics under cGMP — where I helped roll out serialization across three packaging lines and led the move from manual to automated cartoning. Today, as Production Coordinator, I coordinate daily production for a team of 50 across three shifts, lead continuous improvement as PCT Lead (Process Centric Team), own CAPA investigations for medical device combination products, and step in as acting department manager. In 2023 I started building software in my own time, for the kind of problems every packaging floor has.
   </p>
 
@@ -521,39 +533,22 @@
 </section>
 
 <!-- WORK -->
-<section id="work" aria-labelledby="work-h" class="wp" style="max-width:1120px;margin:0 auto;padding:0 2.5rem 7rem;">
+<section id="work" aria-labelledby="work-h" class="wp" style="max-width:1120px;margin:0 auto;padding:0 2.5rem 6rem;">
 
   <div data-reveal="" style="--ad:0s;"><span class="eyebrow">Work</span></div>
   <h2 data-reveal="" style="--ad:.1s;font-family:'Fraunces',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:1rem 0 1rem;" id="work-h">A tool built for a problem I know firsthand.</h2>
-  <p data-reveal="" style="--ad:.17s;font-size:1rem;font-weight:300;color:var(--mid);max-width:620px;line-height:1.72;margin-bottom:3rem;">Shift handovers on a manufacturing line still run on paper and memory, and open issues get lost between shifts. I wrote down the requirements I'd want as a user on the line, then built ShiftBridge to meet them.</p>
+  <p data-reveal="" style="--ad:.17s;font-size:var(--fs-lead);font-weight:400;color:var(--mid);max-width:620px;line-height:1.72;margin-bottom:3rem;">Shift handovers on a manufacturing line still run on paper and memory, and open issues get lost between shifts. I wrote down the requirements I'd want as a user on the line, then built ShiftBridge to meet them.</p>
 
   <div data-reveal="" style="--ad:.05s;">
     <article aria-labelledby="sb-h" style="background:var(--bg-s);border:1px solid var(--ln);border-radius:18px;overflow:hidden;">
-      <div class="shot-grid" style="display:grid;grid-template-columns:1fr;gap:10px;padding:12px 12px 0;">
-        <div class="shot">
-          <div class="shot-label">Dashboard · board by line · click to enlarge</div>
-          <img class="shot-img" loading="lazy" decoding="async" width="1320" height="917" src="assets/img/shiftbridge-dashboard.webp" alt="ShiftBridge dashboard: each line's last three days of shifts, its open and Critical items, handovers waiting for acknowledgement, and the items to watch">
-        </div>
-        <div class="shot">
-          <div class="shot-label">Handover items &amp; carry-forward · click to enlarge</div>
-          <img class="shot-img crop" loading="lazy" decoding="async" width="1320" height="917" src="assets/img/shiftbridge-handover-items.webp" alt="ShiftBridge handover awaiting acknowledgement, with items carried over from earlier shifts on the same line">
-        </div>
-      </div>
-      <div style="padding:1.6rem;">
+      <!-- What it is comes first; the screenshots then show it. -->
+      <div style="padding:1.6rem 1.6rem 1.3rem;">
         <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;flex-wrap:wrap;">
           <h3 id="sb-h" style="font-family:'Fraunces',serif;font-size:1.45rem;font-weight:500;letter-spacing:-.01em;">ShiftBridge</h3>
-          <div style="font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">v5.3.0</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:.2rem .55rem;border:1px solid rgba(255,255,255,.12);border-radius:5px;">v5.3.0</div>
         </div>
-        <p style="font-size:.95rem;color:var(--mid);font-weight:300;line-height:1.7;max-width:72ch;">A multi-department shift-handover app for pharma manufacturing — Secondary Packaging, Drug Product and Drug Substance. Open issues carry forward automatically to the next shift on the same line until someone closes them, so nothing is retyped or lost.</p>
-        <dl class="spec">
-          <dt>Workflow</dt><dd>Draft → Submitted → Acknowledged, role-based access with department siloing, append-only audit trail</dd>
-          <dt>Dashboard</dt><dd>A board by line: the last three days of shifts, what is open or Critical, and what is waiting for acknowledgement</dd>
-          <dt>Sign-in</dt><dd>Active Directory over LDAPS</dd>
-          <dt>Runs as</dt><dd>Installable offline-capable web app, Windows desktop app, Docker demo, or offline Debian server bundle with install, upgrade and rollback</dd>
-          <dt>Quality</dt><dd>3,000+ automated tests in CI</dd>
-          <dt>Scope</dt><dd>A communication tool between shifts — not a GMP record</dd>
-        </dl>
-        <ul role="list" style="list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem;">
+        <p style="font-size:var(--fs-base);color:var(--mid);font-weight:400;line-height:1.7;max-width:72ch;">A multi-department shift-handover app for pharma manufacturing — Secondary Packaging, Drug Product and Drug Substance. Open issues carry forward automatically to the next shift on the same line until someone closes them, so nothing is retyped or lost.</p>
+        <ul role="list" aria-label="Tech stack" style="list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem;">
           <li class="tag">Python</li>
           <li class="tag">Flask</li>
           <li class="tag">SQLite</li>
@@ -563,23 +558,49 @@
           <li class="tag">Debian bundle</li>
           <li class="tag">3,000+ tests · CI</li>
         </ul>
-        <p style="font-size:.78rem;color:var(--dim);font-weight:300;line-height:1.6;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--ln-s);">Independent personal project, built in my own time — not used at or developed for my employer. Screenshots show a demo build with fictitious data. Private repository; a demo and code walkthrough are available on request.</p>
+      </div>
+      <div class="shot-grid" style="display:grid;grid-template-columns:1fr;gap:10px;padding:0 12px;">
+        <div class="shot">
+          <div class="shot-label">Dashboard · board by line · <span class="hint-click">click</span><span class="hint-tap">tap</span> to enlarge</div>
+          <picture>
+            <source media="(max-width: 600px)" srcset="assets/img/shiftbridge-dashboard-lines-mobile.webp" width="560" height="311">
+            <img class="shot-img" loading="lazy" decoding="async" width="1320" height="917" src="assets/img/shiftbridge-dashboard.webp" alt="ShiftBridge dashboard: each line's last three days of shifts, its open and Critical items, handovers waiting for acknowledgement, and the items to watch">
+          </picture>
+        </div>
+        <div class="shot">
+          <div class="shot-label">Handover items &amp; carry-forward · <span class="hint-click">click</span><span class="hint-tap">tap</span> to enlarge</div>
+          <picture>
+            <source media="(max-width: 600px)" srcset="assets/img/shiftbridge-handover-items-mobile.webp" width="573" height="364">
+            <img class="shot-img crop" loading="lazy" decoding="async" width="1320" height="917" src="assets/img/shiftbridge-handover-items.webp" alt="ShiftBridge handover awaiting acknowledgement, with items carried over from earlier shifts on the same line">
+          </picture>
+        </div>
+      </div>
+      <div style="padding:1.5rem 1.6rem 1.6rem;">
+        <dl class="spec">
+          <dt>Workflow</dt><dd>Draft → Submitted → Acknowledged, role-based access with department siloing, append-only audit trail</dd>
+          <dt>Dashboard</dt><dd>A board by line: the last three days of shifts, what is open or Critical, and what is waiting for acknowledgement</dd>
+          <dt>Sign-in</dt><dd>Active Directory over LDAPS</dd>
+          <dt>Runs as</dt><dd>Installable offline-capable web app, Windows desktop app, Docker demo, or offline Debian server bundle with install, upgrade and rollback</dd>
+          <dt>Quality</dt><dd>3,000+ automated tests in CI</dd>
+          <dt>Scope</dt><dd>A communication tool between shifts — not a GMP record</dd>
+        </dl>
+        <p style="font-size:var(--fs-sm);color:var(--dim);font-weight:400;line-height:1.6;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--ln-s);">Independent personal project, built in my own time — not used at or developed for my employer. Screenshots show a demo build with fictitious data. Private repository; a demo and code walkthrough are available on request.</p>
       </div>
     </article>
   </div>
 </section>
 
 <!-- CTA -->
-<section id="contact" aria-labelledby="contact-h" class="wp" style="max-width:1120px;margin:0 auto;padding:0 2.5rem 8rem;">
+<section id="contact" aria-labelledby="contact-h" class="wp" style="max-width:1120px;margin:0 auto;padding:0 2.5rem 6rem;">
   <div data-reveal="" class="cta-inner" style="--ad:0s;border:1px solid var(--ln);border-radius:24px;padding:5rem 3rem;text-align:center;background:radial-gradient(ellipse at 50% -10%,rgba(205,255,74,.08),transparent 55%),var(--bg-s);position:relative;overflow:hidden;">
-    <div style="font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-d);margin-bottom:1.4rem;">Open to opportunities</div>
+    <div style="font-family:'Geist Mono',monospace;font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--lime-d);margin-bottom:1.4rem;">Open to opportunities</div>
     <h2 style="font-family:'Fraunces',serif;font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:400;letter-spacing:-.022em;margin-bottom:1.2rem;line-height:1.08;" id="contact-h">Bringing the shop floor<br>and its systems together.</h2>
-    <p style="font-size:1.05rem;font-weight:300;color:var(--mid);max-width:540px;margin:0 auto 2.5rem;line-height:1.7;">I'm looking for roles in MES, digital manufacturing, OPEX or manufacturing systems at pharma sites — and selected consulting work. EU-based, English C1, Croatian native. If your team is digitising GMP operations, I'd like to hear about it.</p>
+    <p style="font-size:var(--fs-lead);font-weight:400;color:var(--mid);max-width:540px;margin:0 auto 2.5rem;line-height:1.7;">I'm looking for roles in MES, digital manufacturing, OPEX or manufacturing systems at pharma sites — and selected consulting work. Based in Zagreb, EU — on-site, hybrid or remote. English C1, Croatian native. If your team is digitising GMP operations, I'd like to hear about it.</p>
     <div class="cta-row" style="display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;">
       <a href="mailto:mradovcic84@gmail.com" class="btn primary"><span aria-hidden="true">✉</span> mradovcic84@gmail.com</a>
       <a href="https://www.linkedin.com/in/mate-radovcic" target="_blank" rel="noopener" class="btn">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
       <a href="https://github.com/mradovcic84" target="_blank" rel="noopener" class="btn">GitHub<span class="sr-only"> (opens in new tab)</span></a>
-      <a href="Mate_Radovcic_CV.pdf" download="Mate_Radovcic_CV.pdf" class="btn">Download CV <span aria-hidden="true">↓</span></a>
+      <a href="Mate_Radovcic_CV.pdf" target="_blank" rel="noopener" class="btn">CV (PDF)<span class="sr-only">, opens in new tab</span></a>
     </div>
   </div>
 </section>
@@ -588,11 +609,11 @@
 
 <footer style="position:relative;z-index:2;border-top:1px solid var(--ln-s);padding:2.2rem 0;">
   <div class="wp" style="max-width:1120px;margin:0 auto;padding:0 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-    <p style="font-family:'Geist Mono',monospace;font-size:.72rem;color:var(--dim);">© 2026 Mate Radovčić · Zagreb, Croatia</p>
+    <p style="font-family:'Geist Mono',monospace;font-size:var(--fs-xs);color:var(--dim);">© 2026 Mate Radovčić · Zagreb, Croatia</p>
     <div style="display:flex;gap:1.6rem;flex-wrap:wrap;">
-      <a href="mailto:mradovcic84@gmail.com" style="font-size:.82rem;color:var(--mid);text-decoration:none;">Email</a>
-      <a href="https://www.linkedin.com/in/mate-radovcic" target="_blank" rel="noopener" style="font-size:.82rem;color:var(--mid);text-decoration:none;">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-      <a href="https://github.com/mradovcic84" target="_blank" rel="noopener" style="font-size:.82rem;color:var(--mid);text-decoration:none;">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+      <a href="mailto:mradovcic84@gmail.com" style="font-size:var(--fs-sm);color:var(--mid);text-decoration:none;">Email</a>
+      <a href="https://www.linkedin.com/in/mate-radovcic" target="_blank" rel="noopener" style="font-size:var(--fs-sm);color:var(--mid);text-decoration:none;">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+      <a href="https://github.com/mradovcic84" target="_blank" rel="noopener" style="font-size:var(--fs-sm);color:var(--mid);text-decoration:none;">GitHub<span class="sr-only"> (opens in new tab)</span></a>
     </div>
   </div>
 </footer>
